@@ -1,0 +1,41 @@
+name: Sync version after release
+
+# When a GitHub release is published, open a PR that brings the version in
+# package.json / package-lock.json / .claude-plugin/plugin.json in line with
+# the release tag, so `claude plugin list` shows the real version.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Set version from tag
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: node scripts/sync-version.mjs "$TAG"
+
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if git diff --quiet; then echo "Already in sync"; exit 0; fi
+          branch="chore/version-$TAG"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git commit -am "chore: sync version to $TAG"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "chore: sync version to $TAG" \
+            --body "Automated: aligns package.json, package-lock.json and plugin.json with release $TAG."

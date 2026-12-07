@@ -39,6 +39,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Check version files are in sync
+        run: node scripts/sync-version.mjs --check
+
       - name: Security audit
         run: npm audit --audit-level=high
 
