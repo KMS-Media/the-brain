@@ -22,7 +22,7 @@
     "brain": "tsx src/bin/brain.ts"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
