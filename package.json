@@ -22,7 +22,7 @@
     "brain": "tsx src/bin/brain.ts"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
@@ -48,7 +48,7 @@
   },
   "overrides": {
     "cmake-js": {
-      "tar": "^7.5.21"
+      "tar": "^8.1.4"
     },
     "@huggingface/transformers": {
       "sharp": "^0.35.3"

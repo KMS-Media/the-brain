@@ -22,7 +22,7 @@ your code and knowledge never leave your computer.
 
 ## Requirements
 
-- **Node.js 20 or newer** (`node --version`)
+- **Node.js 22 or newer** (`node --version`)
 - **Claude Code**
 - macOS, Linux, or Windows
 
@@ -162,7 +162,7 @@ network calls except the one-time model download (which you can disable with
 - **`/mcp` doesn't show the-brain** — make sure you ran `npm run build` and
   restarted Claude Code.
 - **First command is slow** — that's the one-time model download; later runs are fast.
-- **`node: command not found` / old Node** — install Node.js 20+.
+- **`node: command not found` / old Node** — install Node.js 22+.
 
 ---
 See [DEVELOPER.md](./DEVELOPER.md) for architecture, the full command reference,
