@@ -38,6 +38,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+        env:
+          # CPU binaries are bundled; CI does not need the optional CUDA download.
+          ONNXRUNTIME_NODE_INSTALL: skip
 
       - name: Check version files are in sync
         run: node scripts/sync-version.mjs --check
